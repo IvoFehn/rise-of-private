@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Rok.Persistence/Rok.Persistence.csproj" />
+    <ProjectReference Include="../Rok.Inventory/Rok.Inventory.csproj" />
+    <ProjectReference Include="../Rok.GameRules/Rok.GameRules.csproj" />
+    <ProjectReference Include="../Rok.Quests/Rok.Quests.csproj" />
+    <EmbeddedResource Include="Migrations/*.sql" />
+  </ItemGroup>
+</Project>

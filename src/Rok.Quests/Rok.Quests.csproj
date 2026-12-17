@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Source for the formerly binary-only Rok.Quests.dll (see docs/BUILD.md). -->
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Rok.Persistence/Rok.Persistence.csproj" />
+    <ProjectReference Include="../Rok.Inventory/Rok.Inventory.csproj" />
+  </ItemGroup>
+</Project>

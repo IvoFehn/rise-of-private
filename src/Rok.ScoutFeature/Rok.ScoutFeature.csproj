@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="obj/**/*.cs;bin/**/*.cs" />
+    <ProjectReference Include="../RokLocalServer/RokLocalServer.csproj" />
+    <ProjectReference Include="../Rok.CharacterInitialization/Rok.CharacterInitialization.csproj" />
+  </ItemGroup>
+</Project>

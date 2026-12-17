@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RokProtocolSchemaPath Condition="'$(RokProtocolSchemaPath)' == ''">$(MSBuildThisFileDirectory)../../data/native-inventory/1.1.12.20/protocol-schema.json</RokProtocolSchemaPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\config\game-rules.json" Link="game-rules.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\config\local-urls.json" Link="local-urls.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Condition="Exists('..\..\data\protocol-research\schema-1.1.12.20.json')" Include="..\..\data\protocol-research\schema-1.1.12.20.json" Link="protocol-schema-1.1.12.20.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Untracked data input (data/ is not in Git); optional so a pure Git checkout builds. See docs/BUILD.md. -->
+    <Content Condition="'$(RokIncludeProtocolSchema)' != 'false' and Exists('$(RokProtocolSchemaPath)')" Include="$(RokProtocolSchemaPath)" Link="protocol-schema-full-1.1.12.20.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Rok.Persistence/Rok.Persistence.csproj" />
+    <ProjectReference Include="../Rok.CharacterCreation/Rok.CharacterCreation.csproj" />
+    <ProjectReference Include="../Rok.Inventory/Rok.Inventory.csproj" />
+    <ProjectReference Include="../Rok.Progression/Rok.Progression.csproj" />
+    <ProjectReference Include="../Rok.Skills/Rok.Skills.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.31" />
+  </ItemGroup>
+
+</Project>

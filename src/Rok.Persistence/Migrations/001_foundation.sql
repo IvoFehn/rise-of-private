@@ -1,0 +1,16 @@
+CREATE TABLE schema_revisions(revision integer PRIMARY KEY, checksum text NOT NULL, installed_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE accounts(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, login_name text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE UNIQUE INDEX accounts_login_name ON accounts(lower(login_name));
+CREATE TABLE kingdoms(id integer PRIMARY KEY CHECK(id>0), name text NOT NULL);
+INSERT INTO kingdoms VALUES(1,'Local Kingdom');
+CREATE TABLE characters(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, account_id bigint NOT NULL REFERENCES accounts(id), kingdom_id integer NOT NULL REFERENCES kingdoms(id), name text NOT NULL, civilization integer NOT NULL CHECK(civilization>=0), gathered bigint NOT NULL DEFAULT 0 CHECK(gathered>=0), created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX characters_account ON characters(account_id,id);
+CREATE TABLE resources(character_id bigint NOT NULL REFERENCES characters(id), kind text NOT NULL CHECK(kind IN ('food','wood','stone','gold','gems')), amount bigint NOT NULL CHECK(amount>=0), PRIMARY KEY(character_id,kind));
+CREATE TABLE buildings(character_id bigint NOT NULL REFERENCES characters(id), id text NOT NULL, kind text NOT NULL, level integer NOT NULL CHECK(level>=0), x integer, y integer, state integer, build_end_ms bigint, production_numerator bigint, updated_ms bigint, PRIMARY KEY(character_id,id));
+CREATE TABLE armies(character_id bigint NOT NULL REFERENCES characters(id), id bigint GENERATED ALWAYS AS IDENTITY, hero_id integer NOT NULL, hero_level integer NOT NULL, skill_id integer NOT NULL, unit_id integer NOT NULL, unit_count bigint NOT NULL CHECK(unit_count>=0), PRIMARY KEY(character_id,id));
+CREATE TABLE character_values(character_id bigint NOT NULL REFERENCES characters(id), key text NOT NULL, value text NOT NULL, PRIMARY KEY(character_id,key));
+CREATE TABLE marches(character_id bigint NOT NULL REFERENCES characters(id), id bigint NOT NULL, unit_count bigint NOT NULL CHECK(unit_count>=0), start_x double precision NOT NULL, start_y double precision NOT NULL, dst_x double precision NOT NULL, dst_y double precision NOT NULL, started_ms bigint NOT NULL, arrived_ms bigint NOT NULL, collected_ms bigint NOT NULL, returned_ms bigint NOT NULL, completed boolean NOT NULL, PRIMARY KEY(character_id,id));
+CREATE TABLE actions(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, character_id bigint NOT NULL REFERENCES characters(id), kind text NOT NULL, detail text NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), legacy_created_utc text);
+CREATE TABLE legacy_imports(source_key text PRIMARY KEY, snapshot_sha256 text NOT NULL, imported_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE legacy_identities(source_key text NOT NULL REFERENCES legacy_imports(source_key), legacy_id text NOT NULL, account_id bigint NOT NULL REFERENCES accounts(id), character_id bigint NOT NULL REFERENCES characters(id), PRIMARY KEY(source_key,legacy_id));
+CREATE TABLE legacy_rows(source_key text NOT NULL REFERENCES legacy_imports(source_key), table_name text NOT NULL, row_number integer NOT NULL, payload jsonb NOT NULL, PRIMARY KEY(source_key,table_name,row_number));
